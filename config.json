@@ -1,0 +1,32 @@
+{
+  "agent_name": "Jackron",
+  "wake_word": "jackron",
+  "default_language": "english",
+  "supported_languages": {
+    "english": "en-US",
+    "hindi": "hi-IN",
+    "gujarati": "gu-IN"
+  },
+  "voice_settings": {
+    "rate": 175,
+    "volume": 0.9,
+    "voice_index": 1
+  },
+  "system_access": {
+    "file_operations": true,
+    "command_execution": true,
+    "system_info": true,
+    "web_search": true
+  },
+  "timeout_settings": {
+    "listen_timeout": 5,
+    "phrase_time_limit": 10,
+    "command_timeout": 30
+  },
+  "features": {
+    "continuous_listening": true,
+    "command_history": true,
+    "auto_translate": true,
+    "wake_word_detection": true
+  }
+}

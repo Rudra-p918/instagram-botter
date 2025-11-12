@@ -1,0 +1,401 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    🤖 JACKRON AI AGENT - VISUAL GUIDE                      ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                          SYSTEM ARCHITECTURE                               │
+└───────────────────────────────────────────────────────────────────────────┘
+
+                          ┌─────────────────┐
+                          │   USER SPEAKS   │
+                          │  (🎤 Microphone) │
+                          └────────┬────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │   SPEECH RECOGNITION ENGINE  │
+                    │   (Google Speech API)        │
+                    │   • English  • Hindi         │
+                    │   • Gujarati                 │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │   LANGUAGE PROCESSOR         │
+                    │   • Detect Language          │
+                    │   • Parse Command            │
+                    │   • Extract Intent           │
+                    └──────────────┬───────────────┘
+                                   │
+                    ┌──────────────┴───────────────┐
+                    │                              │
+                    ▼                              ▼
+        ┌────────────────────┐        ┌────────────────────┐
+        │  COMMAND EXECUTOR  │        │  TRANSLATION ENGINE│
+        │  • File Ops        │        │  • EN ⟷ HI ⟷ GU   │
+        │  • System Info     │        │  • Context Aware   │
+        │  • Web Search      │        └─────────┬──────────┘
+        │  • App Launch      │                  │
+        └─────────┬──────────┘                  │
+                  │                              │
+                  └──────────────┬───────────────┘
+                                 │
+                                 ▼
+                    ┌──────────────────────────────┐
+                    │   RESPONSE GENERATOR         │
+                    │   • Format Response          │
+                    │   • Add Context              │
+                    │   • Prepare Output           │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │   TEXT-TO-SPEECH ENGINE      │
+                    │   (pyttsx3)                  │
+                    │   • Synthesize Voice         │
+                    │   • Adjust Rate/Volume       │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                          ┌─────────────────┐
+                          │  JACKRON SPEAKS │
+                          │  (🔊 Speakers)   │
+                          └─────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                        COMMAND FLOW DIAGRAM                                │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  START
+    │
+    ▼
+  ┌───────────────┐
+  │ Initialize    │ ← Load config.json
+  │ Jackron Agent │ ← Setup microphone
+  └───────┬───────┘ ← Configure voice
+          │
+          ▼
+  ┌───────────────┐
+  │ Speak Greeting│ → "Hello! I am Jackron..."
+  └───────┬───────┘
+          │
+          ▼
+  ┌───────────────┐
+  │ Start         │
+  │ Listening Loop│ ◄─────────────────┐
+  └───────┬───────┘                   │
+          │                           │
+          ▼                           │
+  ┌───────────────┐                   │
+  │ Capture Audio │ ← Microphone      │
+  └───────┬───────┘                   │
+          │                           │
+    ┌─────┴─────┐                     │
+    │  Audio?   │ No ─────────────────┤
+    └─────┬─────┘                     │
+         Yes                          │
+          │                           │
+          ▼                           │
+  ┌───────────────┐                   │
+  │ Recognize     │                   │
+  │ Speech        │                   │
+  └───────┬───────┘                   │
+          │                           │
+    ┌─────┴─────┐                     │
+    │ Sleeping? │ Yes → Check wake    │
+    └─────┬─────┘       word ─────────┤
+          No                          │
+          │                           │
+          ▼                           │
+  ┌───────────────┐                   │
+  │ Process       │                   │
+  │ Command       │                   │
+  └───────┬───────┘                   │
+          │                           │
+    ┌─────┴─────┐                     │
+    │  "Exit"?  │ Yes → END           │
+    └─────┬─────┘                     │
+          No                          │
+          │                           │
+          ▼                           │
+  ┌───────────────┐                   │
+  │ Execute Action│                   │
+  └───────┬───────┘                   │
+          │                           │
+          ▼                           │
+  ┌───────────────┐                   │
+  │ Generate      │                   │
+  │ Response      │                   │
+  └───────┬───────┘                   │
+          │                           │
+          ▼                           │
+  ┌───────────────┐                   │
+  │ Speak Response│ → Output to user  │
+  └───────┬───────┘                   │
+          │                           │
+          └───────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                      LANGUAGE SUPPORT MATRIX                               │
+└───────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────┬──────────┬─────────┬───────────┬──────────────────────┐
+│ Feature        │ English  │  Hindi  │ Gujarati  │      Status          │
+├────────────────┼──────────┼─────────┼───────────┼──────────────────────┤
+│ Voice Input    │    ✅    │   ✅    │    ✅     │  Google Speech API   │
+│ Voice Output   │    ✅    │   ✅    │    ✅     │  pyttsx3             │
+│ Translation    │    ✅    │   ✅    │    ✅     │  Google Translate    │
+│ Commands       │    ✅    │   ⚠️     │    ⚠️      │  Basic support       │
+│ Script         │   Latin  │  देव    │    ગુજ     │  Full support        │
+└────────────────┴──────────┴─────────┴───────────┴──────────────────────┘
+
+Legend: ✅ Full Support  |  ⚠️ Partial Support  |  ❌ Not Supported
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                       FILE STRUCTURE TREE                                  │
+└───────────────────────────────────────────────────────────────────────────┘
+
+jackron-ai-agent/
+│
+├── 📄 jackron_agent.py         ← Main agent implementation (13KB)
+│   ├─ JackronAgent class
+│   ├─ Voice recognition
+│   ├─ Command processing
+│   └─ System integration
+│
+├── 🚀 launcher.py               ← Easy start script (2.2KB)
+│   ├─ Dependency checker
+│   └─ Auto-installer
+│
+├── ⚙️ setup.sh                  ← Installation script (2.4KB)
+│   ├─ System deps
+│   └─ Python packages
+│
+├── 📦 requirements.txt          ← Python dependencies
+│   ├─ SpeechRecognition
+│   ├─ pyttsx3
+│   ├─ googletrans
+│   └─ requests
+│
+├── ⚙️ config.json               ← Configuration
+│   ├─ Language settings
+│   ├─ Voice parameters
+│   └─ Feature flags
+│
+├── 📖 JACKRON_README.md         ← Complete docs (11KB)
+├── 📖 QUICKSTART.md             ← Quick start (2.2KB)
+├── 📖 FEATURES.md               ← Feature list (8KB)
+├── 📖 PROJECT_SUMMARY.md        ← Project overview (7KB)
+└── 📖 VISUAL_GUIDE.txt          ← This file
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                        COMMAND CATEGORIES MAP                              │
+└───────────────────────────────────────────────────────────────────────────┘
+
+                        ┌─────────────────────┐
+                        │  JACKRON COMMANDS   │
+                        └──────────┬──────────┘
+                                   │
+            ┌──────────────────────┼──────────────────────┐
+            │                      │                      │
+     ┌──────▼──────┐      ┌───────▼────────┐    ┌───────▼──────┐
+     │  LANGUAGE   │      │  TIME & DATE   │    │  FILE OPS    │
+     │             │      │                │    │              │
+     │ • Switch EN │      │ • What time?   │    │ • List files │
+     │ • Switch HI │      │ • What date?   │    │ • Read file  │
+     │ • Switch GU │      │ • Day/Month    │    │ • Write file │
+     └─────────────┘      └────────────────┘    └──────────────┘
+            │                      │                      │
+            └──────────────────────┼──────────────────────┘
+                                   │
+            ┌──────────────────────┼──────────────────────┐
+            │                      │                      │
+     ┌──────▼──────┐      ┌───────▼────────┐    ┌───────▼──────┐
+     │  SYSTEM     │      │  INFORMATION   │    │   POWER      │
+     │             │      │                │    │              │
+     │ • System    │      │ • Search web   │    │ • Sleep      │
+     │   info      │      │ • Who are you? │    │ • Wake       │
+     │ • Open app  │      │ • What can     │    │ • Exit       │
+     │ • Execute   │      │   you do?      │    │ • Quit       │
+     └─────────────┘      └────────────────┘    └──────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                        INSTALLATION FLOWCHART                              │
+└───────────────────────────────────────────────────────────────────────────┘
+
+  START Installation
+        │
+        ▼
+  ┌─────────────┐
+  │ Check Python│     Python 3.7+ required
+  │   Version   │
+  └──────┬──────┘
+         │
+    ┌────┴────┐
+    │ Valid?  │ No → Install Python 3.7+ → EXIT
+    └────┬────┘
+        Yes
+         │
+         ▼
+  ┌─────────────┐
+  │Install PortAudio│  (Linux/Mac only)
+  │  (System Dep)│
+  └──────┬──────┘
+         │
+         ▼
+  ┌─────────────┐
+  │   Install   │  pip install -r requirements.txt
+  │Python Packages│
+  └──────┬──────┘
+         │
+    ┌────┴────┐
+    │Success? │ No → Retry or Manual Install
+    └────┬────┘
+        Yes
+         │
+         ▼
+  ┌─────────────┐
+  │Test Imports │  python -c "import speech_recognition..."
+  └──────┬──────┘
+         │
+    ┌────┴────┐
+    │ Works?  │ No → Check Dependencies
+    └────┬────┘
+        Yes
+         │
+         ▼
+  ┌─────────────┐
+  │   Ready to  │  python3 jackron_agent.py
+  │     Run!    │
+  └─────────────┘
+         │
+         ▼
+       END
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                       VOICE COMMAND EXAMPLES                               │
+└───────────────────────────────────────────────────────────────────────────┘
+
+English Commands:
+├─ "Jackron, what time is it?"      → Current time
+├─ "What's today's date?"            → Current date
+├─ "List files in this directory"   → File listing
+├─ "Read file config.json"          → File contents
+├─ "Search for Python tutorials"    → Web search
+├─ "System information"              → System details
+├─ "Open Chrome"                     → Launch app
+├─ "Who are you?"                    → Introduction
+└─ "Goodbye"                         → Exit
+
+Hindi Commands (हिंदी):
+├─ "समय बताओ"                        → Time
+├─ "तारीख क्या है?"                   → Date
+├─ "फाइलें दिखाओ"                     → List files
+└─ "English में बदलो"                 → Switch to English
+
+Gujarati Commands (ગુજરાતી):
+├─ "સમય શું છે?"                      → Time
+├─ "તારીખ શું છે?"                   → Date
+├─ "ફાઇલો બતાવો"                     → List files
+└─ "English માં બદલો"                 → Switch to English
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                       SYSTEM REQUIREMENTS                                  │
+└───────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────┬──────────────┬──────────────────────────────────────┐
+│    Component        │   Minimum    │           Recommended                │
+├─────────────────────┼──────────────┼──────────────────────────────────────┤
+│ Python              │    3.7       │            3.9+                      │
+│ RAM                 │    4 GB      │            8 GB                      │
+│ Storage             │   500 MB     │            1 GB                      │
+│ Internet            │   Required   │         Broadband                    │
+│ Microphone          │     Any      │      Noise-canceling                 │
+│ OS - Windows        │   Win 10     │          Win 11                      │
+│ OS - macOS          │  10.14+      │          12.0+                       │
+│ OS - Linux          │ Ubuntu 18.04 │     Ubuntu 22.04/Amazon Linux 2023   │
+└─────────────────────┴──────────────┴──────────────────────────────────────┘
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                     QUICK TROUBLESHOOTING                                  │
+└───────────────────────────────────────────────────────────────────────────┘
+
+Problem: Microphone not working
+Solution:
+  1. Check system permissions
+  2. Test with: python -c "import speech_recognition; print('OK')"
+  3. Verify audio input device
+
+Problem: Import errors
+Solution:
+  pip uninstall -y SpeechRecognition pyttsx3
+  pip install -r requirements.txt
+
+Problem: PyAudio fails (Linux)
+Solution:
+  sudo dnf install portaudio-devel python3-devel  # Amazon Linux
+  sudo apt-get install portaudio19-dev            # Ubuntu
+  pip install pyaudio
+
+Problem: Speech not recognized
+Solution:
+  1. Check internet connection
+  2. Speak clearly near microphone
+  3. Reduce background noise
+  4. Check microphone sensitivity
+
+┌───────────────────────────────────────────────────────────────────────────┐
+│                          USAGE TIMELINE                                    │
+└───────────────────────────────────────────────────────────────────────────┘
+
+Time: 0s
+  │  python3 jackron_agent.py
+  ▼
+  ┌─────────────────────────────────────────┐
+  │ 🤖 Jackron AI Agent Initialized         │
+  └─────────────────────────────────────────┘
+
+Time: 1s
+  │  Jackron: "Hello! I am Jackron..."
+  ▼
+  ┌─────────────────────────────────────────┐
+  │ 🎤 Listening...                          │
+  └─────────────────────────────────────────┘
+
+Time: 3s
+  │  User: "What time is it?"
+  ▼
+  ┌─────────────────────────────────────────┐
+  │ Processing command...                    │
+  └─────────────────────────────────────────┘
+
+Time: 4s
+  │  Jackron: "Current time is 02:30 PM"
+  ▼
+  ┌─────────────────────────────────────────┐
+  │ 🎤 Listening...                          │
+  └─────────────────────────────────────────┘
+
+Time: 6s
+  │  User: "Switch to Hindi"
+  ▼
+  ┌─────────────────────────────────────────┐
+  │ Language switched to Hindi               │
+  └─────────────────────────────────────────┘
+
+Time: 8s
+  │  User: "समय बताओ"
+  ▼
+  ┌─────────────────────────────────────────┐
+  │ Jackron: "Current time is 02:30 PM"     │
+  └─────────────────────────────────────────┘
+
+[Continues until user says "Exit"]
+
+═══════════════════════════════════════════════════════════════════════════
+
+                    🎉 JACKRON IS READY TO ASSIST YOU! 🎉
+
+                  Run: python3 jackron_agent.py
+
+═══════════════════════════════════════════════════════════════════════════
